@@ -1,0 +1,684 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght=500;700&family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap');
+
+/* --- RESET & SYSTEM ROOT (TALLY WITH ADMIN PAGE) --- */
+:root {
+    --bg-main: #e6dfd5;          /* Deep rich warm cream background */
+    --sidebar-green: #2b3a2a;    /* Charcoal forest green sidebar */
+    --card-white: #f5efe6;       /* Light tinted ivory for inner elements/cards */
+    --text-main-dark: #263325;   /* Deep corporate green for headers */
+    --text-sub-muted: #7d776f;   /* Soft slate gray for subtitles */
+    --accent-gold: #c5a880;      /* Luxury gold for accents */
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #E2DDD3;
+    color: #2F3E22;
+    display: flex;
+    height: 100vh;
+    overflow: hidden; /* Mengunci window utama daripada sebarang skrol */
+}
+
+/* --- SIDEBAR NAVIGATION (PERFECT MATCH - FIXED & NO SCROLL) --- */
+.sidebar {
+    width: 280px;
+    background-color: #2d3b26;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 25px;
+    box-sizing: border-box;
+    height: 100vh;      /* Sentiasa penuh ketinggian skrin */
+    position: sticky;   /* Mengekalkan kedudukan sidebar supaya melekat/pegun */
+    top: 0;
+    left: 0;
+    flex-shrink: 0;    /* Mengelakkan sidebar mengecil secara tidak sengaja */
+}
+
+.brand-section {
+    text-align: center;
+    margin-bottom: 30px; /* Ditambah ruang lebih selesa */
+}
+
+.brand-section::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1); /* Warna putih telus/halus */
+    margin-top: 25px; /* Jarak antara teks subtitle dengan garisan */
+}
+
+.brand-logo-icon {
+    font-size: 32px;
+    color: #c5b89a;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+.brand-title {
+    font-family: 'Georgia', serif;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.brand-subtitle {
+    color: #c5b89a;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-left: 15px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #a3af9c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-item i {
+    font-size: 1.2rem; /* Saiz ikon Bootstrap yang ideal */
+    width: 24px;       /* Memastikan kedudukan teks menu semuanya sejajar (align) */
+    display: inline-block;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+    background: none;
+}
+
+.nav-item.active {
+    background-color: #f2eae1;
+    color: #2d3b26;
+    font-weight: 600;
+    padding: 10px 15px;
+    margin-left: -15px;
+    border-radius: 10px;
+}
+
+.logout-section {
+    border-top: 1px solid #415339;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.btn-logout {
+    width: 100%;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0;
+    padding-left: 15px;
+    color: #bfaea3;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+
+.btn-logout:hover {
+    color: #ff9b9b;
+    background: none;
+}
+
+
+
+/* ==========================================================================
+   [GLOBAL COMPONENT] MAIN CONTENT CONTAINER WRAPPER
+   * Mengawal struktur skrol kandungan utama di sebelah kanan sidebar
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    margin-left: 0;
+    padding: 45px 40px;
+    height: 100vh;     /* Menghadkan ketinggian mengikut paparan skrin peranti */
+    overflow-y: auto;  /* Membenarkan skrol di bahagian sini sahaja jika kandungan panjang */
+}
+
+/* ==========================================================================
+   [MANAGEMENT DASHBOARD - PROFILE HEADER FIX]
+   ========================================================================== */
+
+.top-profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    width: 100%;
+}
+
+.welcome-msg {
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-msg h1 {
+    font-family: 'Georgia', serif;
+    font-size: 2.3rem;
+    font-weight: normal;
+    color: #2d3b26; /* Pastikan ia konsisten dengan tema hijau anda */
+    margin: 0;
+}
+
+.welcome-msg p {
+    color: #a3af9c; /* Warna muted yang anda guna untuk sidebar */
+    font-size: 0.95rem;
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+/* Memperbaiki struktur pill supaya avatar dan teks berada dalam satu baris */
+.profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #f2eae1; /* Warna ivory */
+    padding: 6px 18px 6px 6px;
+    border-radius: 25px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    background-color: #bfa583;
+    color: #f2eae1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profile-pill span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2d3b26;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+/* =========================================================================
+   [FAKTA GAYA / STYLE KHAS UNTUK: MANAGEMENT DASHBOARD]
+   ========================================================================= */
+
+/* Stats Cards Grid Dashboard */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-shrink: 0; /* Kekal statik tanpa mengecil */
+}
+
+.stat-card {
+    background-color: var(--card-white);
+    padding: 24px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.stat-card label {
+    font-size: 0.85rem;
+    color: var(--text-sub-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.stat-number {
+    font-family: 'Georgia', serif;
+    font-size: 2.8rem;
+    font-weight: normal;
+    color: var(--text-main-dark);
+}
+
+/* Two Column Layout Dashboard */
+.workspace-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+    flex: 1;            /* Paksa layout ambil baki ruang ke bawah */
+    overflow: hidden;   /* Kunci bahagian layout luar */
+}
+
+/* Kad Komponen Dashboard */
+.workspace-layout .workspace-card {
+    background-color: var(--card-white);
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;   /* Supaya bahagian dalam sahaja boleh skrol */
+}
+
+.card-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    font-weight: normal;
+    color: var(--text-main-dark);
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+/* Jadual Data Dashboard */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.data-table thead {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    flex-shrink: 0;
+}
+
+.data-table tbody {
+    display: block;
+    width: 100%;
+    overflow-y: auto;   /* Skrol dalaman aktif jika baris tempahan penuh */
+    flex: 1;
+}
+
+.data-table tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.data-table th {
+    font-size: 11px;
+    color: var(--text-sub-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.data-table td {
+    padding: 16px 0;
+    font-size: 0.95rem;
+    color: var(--text-main-dark);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+/* Status Pill Badges Dashboard */
+.badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-approved {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Quick Actions Group Dashboard */
+.actions-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-action {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary-action {
+    background-color: var(--sidebar-green);
+    color: var(--white);
+    border: none;
+}
+
+.btn-primary-action:hover {
+    background-color: #1a241a;
+}
+
+.btn-secondary-action {
+    background-color: transparent;
+    color: var(--sidebar-green);
+    border: 1px solid var(--sidebar-green);
+}
+
+.btn-secondary-action:hover {
+    background-color: rgba(43, 58, 42, 0.05);
+}
+
+
+/* =========================================================================
+   [FAKTA GAYA / STYLE KHAS UNTUK: BOOKING REPORTS PAGE]
+   ========================================================================= */
+
+.report-header-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--card-white);
+    color: var(--text-main-dark);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: background 0.2s;
+}
+
+.btn-back:hover {
+    background-color: #eae3d8;
+}
+
+.report-header-title h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-main-dark);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+.report-header-title p {
+    font-size: 12px;
+    color: var(--text-sub-muted);
+    opacity: 0.7;
+}
+
+/* Box Kad Laporan Mengambil Ruang Penuh Tanpa Skrol */
+.full-width-card {
+    width: 100%;
+    background-color: var(--card-white);
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid rgba(47, 62, 34, 0.05);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Baris Parameter Penapis (Report Filter Form) */
+.report-filter-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto; /* Membahagi 3 ruangan input sama rata & 1 butang automatik */
+    gap: 16px;
+    align-items: flex-end; /* Memastikan butang selari di bawah dengan input box */
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(47, 62, 34, 0.08);
+    padding-bottom: 24px;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.filter-input-group {
+    display: contents; /* Menghilangkan gangguan wrapper sekiranya ada tag extra di HTML */
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.filter-field label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sub-muted);
+    opacity: 0.7;
+}
+
+.filter-field input[type="date"],
+.filter-field select {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(47, 62, 34, 0.15);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #2F3E22;
+    outline: none;
+    height: 40px; /* Menyamakan tinggi input dengan butang */
+}
+
+.btn-generate {
+    background-color: #2F3E22;
+    color: #FFFFFF;
+    border: none;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    height: 40px; /* Tinggi sekata dengan input */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    white-space: nowrap; /* Mengelakkan teks butang 'Generate Report' terputus dua baris */
+}
+
+.btn-generate:hover {
+    background-color: #1a241a;
+}
+
+.report-divider {
+    border: 0;
+    height: 1px;
+    background-color: rgba(47, 62, 34, 0.08);
+    margin-bottom: 24px;
+}
+
+/* Rekaan Jadual Laporan Mengikut Struktur Selamat Tanpa Skrol */
+.report-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.report-data-table certain,
+.report-data-table thead {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    flex-shrink: 0;
+}
+
+.report-data-table tbody {
+    display: block;
+    width: 100%;
+    overflow-y: auto;   /* Hanya bahagian ini yang skrol jika fasiliti bertambah banyak */
+    flex: 1;
+}
+
+.report-data-table tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.report-data-table th {
+    font-weight: 600;
+    opacity: 0.5;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(47, 62, 34, 0.1);
+}
+
+.report-data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(47, 62, 34, 0.04);
+    font-weight: 500;
+}
+
+.report-data-table .facility-name-cell {
+    font-weight: 500;
+}
+
+/* Baris Ringkasan Jumlah Besar (Total Row) */
+.report-data-table tr.table-summary-row {
+    flex-shrink: 0;
+}
+
+.report-data-table tr.table-summary-row td {
+    font-weight: 700;
+    border-top: 1px solid rgba(47, 62, 34, 0.15);
+    border-bottom: 2px double rgba(47, 62, 34, 0.2);
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Custom Scrollbar Halus untuk Jadual Dalaman */
+.report-data-table tbody::-webkit-scrollbar,
+.data-table tbody::-webkit-scrollbar {
+    width: 5px;
+}
+.report-data-table tbody::-webkit-scrollbar-thumb,
+.data-table tbody::-webkit-scrollbar-thumb {
+    background-color: rgba(47, 62, 34, 0.15);
+    border-radius: 10px;
+}
+
+/* Butang Cetak Laporan (Print Actions Area) */
+.print-action-wrapper {
+    display: block;
+    flex-shrink: 0;
+}
+
+.btn-print-large {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    border: none;
+    background-color: #2F3E22;
+    color: #FFFFFF;
+    transition: background-color 0.2s;
+}
+
+.btn-print-large:hover {
+    background-color: #1e2815;
+}
+
+
+/* =========================================================================
+   [FAKTA GAYA: OPTIMASI PREVIEW CETAKAN DIGITAL (PRINT OPTIMIZATION)]
+   ========================================================================= */
+@media print {
+    body {
+        background-color: #FFFFFF;
+        color: #000000;
+        overflow: visible;
+    }
+    .sidebar, .btn-back, .report-filter-form, .print-action-wrapper, .alert-success-banner {
+        display: none !important;
+    }
+    .main-content {
+        padding: 0;
+        overflow: visible;
+    }
+    .full-width-card {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+        height: auto;
+    }
+    .report-data-table {
+        display: table;
+        overflow: visible;
+    }
+    .report-data-table thead,
+    .report-data-table tbody,
+    .report-data-table tr {
+        display: table-row-group;
+        width: 100%;
+    }
+    .report-data-table th,
+    .report-data-table td {
+        display: table-cell;
+    }
+}

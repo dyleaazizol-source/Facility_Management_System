@@ -1,0 +1,947 @@
+/* ==========================================================================
+   BELLA VISTA RESORT - MASTER SITE LAYER (style.css)
+   Contains: Core Design Tokens, Landing Page, Login, and Registration
+   ========================================================================== */
+
+/* Import font khas untuk LOGO unik & MENU premium */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600&display=swap');
+
+:root {
+    --bg-main: #e6dfd5;          /* Signature warm cream app background */
+    --brand-green: #2b3a2a;      /* Elegant charcoal forest green */
+    --card-ivory: #f2eae1;       /* Light luxury ivory contrast tint */
+    --text-dark: #263325;        /* Deep brand tone for primary reading */
+    --text-muted: #7d776f;       /* Soft slate neutral for secondary text */
+    --accent-gold: #c5a880;      /* Luxury metallic branding gold */
+    --white: #ffffff;
+    --error-red: #9c3333;
+}
+
+/* --- CORE GLOBAL RESETS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   SECTION 2: BELLA VISTA PREMIUM AUTH PAGES (LOGIN & REGISTER)
+   ========================================================================== */
+.bv-login-body {
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    background-color: #e5dec9 !important;
+    overflow: hidden;
+}
+
+.bv-login-sidebar {
+    width: 280px;
+    background-color: #2d3b26;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 25px;
+    box-sizing: border-box;
+}
+
+.bv-brand-section { text-align: center; margin-bottom: 20px; }
+.bv-brand-logo { font-size: 32px; margin-bottom: 5px; }
+
+.bv-brand-title {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    font-weight: normal;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.bv-brand-subtitle { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #c5b89a; margin: 4px 0 0 0; }
+.bv-sidebar-divider { border: 0; border-top: 1px solid #415339; margin: 20px 0 30px 0; }
+.bv-login-nav { display: flex; flex-direction: column; gap: 25px; padding-left: 15px; }
+.bv-nav-link { color: #a3af9c; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 15px; transition: color 0.2s ease; }
+.bv-nav-link:hover { color: #ffffff; }
+
+.bv-login-content { flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 40px; }
+
+.bv-auth-card {
+    background-color: #f3ede2;
+    padding: 50px 45px;
+    border-radius: 24px;
+    width: 460px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.bv-auth-card h2 { font-family: 'Georgia', serif; color: #2d3b26; font-size: 32px; margin: 0px 0px 6px 0px; text-align: left; font-weight: normal; }
+.bv-auth-subtitle { color: #7a756b; font-size: 14px; margin: 0 0 35px 0; }
+
+.bv-input-group { margin-bottom: 24px; }
+.bv-label-row { display: flex; justify-content: space-between; align-items: center; }
+.bv-input-group label { display: block; font-size: 11px; font-weight: bold; letter-spacing: 0.8px; color: #555047; margin-bottom: 8px; }
+.bv-forgot-link { font-size: 11px; color: #a29d93; text-decoration: none; }
+
+.bv-input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #ffffff;
+    border: 1px solid #eadecc;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #2d3b26;
+    box-sizing: border-box;
+}
+
+.bv-input-group input::placeholder { color: #b0a99f; }
+.bv-input-group input:focus { outline: none; border-color: #2d3b26; }
+
+.bv-btn-login {
+    width: 100%;
+    background-color: #2d3b26;
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.bv-btn-login:hover { background-color: #212c1b; }
+.bv-register-prompt { text-align: center; margin-top: 25px; font-size: 13px; color: #7a756b; }
+.bv-register-prompt a { color: #2d3b26; font-weight: bold; text-decoration: underline; }
+.bv-error-box { background-color: #fce8e6; color: #a8201a; padding: 12px 16px; border-radius: 6px; font-size: 13px; margin-bottom: 20px; border: 1px solid #f5c2be; }
+
+/* Grid extensions for components */
+.bv-register-card { width: 620px !important; }
+.bv-form-row { display: flex; gap: 20px; }
+.split-field { flex: 1; }
+
+
+/* ==========================================================================
+   SECTION 3: OLD LEGACY SYSTEM FALLBACK FORMS (If referenced)
+   ========================================================================== */
+.login-page-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f4f8;
+}
+
+.login-card {
+    background: white;
+    padding: 40px 35px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    width: 380px;
+    box-sizing: border-box;
+}
+
+.login-card h2 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #2d3748;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #4a5568;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: #2d3748;
+    background-color: #ffffff;
+}
+
+.form-group input::placeholder { color: #a0aec0; }
+.form-group input:focus { outline: none; border-color: #0056b3; }
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.15s ease;
+}
+
+.btn-submit:hover { background-color: #004494; }
+.error-msg { color: #e53e3e; font-size: 13px; margin-bottom: 15px; text-align: left; }
+
+/* Container Layout - Keeps everything perfectly on 1 screen without scrolling */
+.profile-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 40px);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+.profile-header {
+    margin-bottom: 15px;
+}
+
+.profile-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.profile-header p {
+    margin: 2px 0 0 0;
+    color: #7f8c8d;
+    font-size: 13px;
+}
+
+/* Flash Messages */
+.alert-container {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3dec1;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Grid System */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.profile-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.card-title {
+    margin: 0 0 15px 0;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #f4f6f4;
+    padding-bottom: 6px;
+}
+
+/* Form Inputs */
+.input-group {
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 4px;
+    color: #2c3e50;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    box-sizing: border-box;
+    background: #fafafa;
+}
+
+.input-group input:focus {
+    background: #fff;
+    outline: none;
+}
+
+/* Profile Picture Box */
+.avatar-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px dashed #ddd;
+}
+
+.avatar-circle {
+    width: 55px;
+    height: 55px;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-input {
+    font-size: 11px;
+    border: none;
+    padding: 0;
+    background: none;
+}
+
+/* Submission Buttons */
+.btn-save {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: opacity 0.2s;
+}
+
+.btn-save:hover {
+    opacity: 0.9;
+}
+
+/* Color Themes */
+.theme-guest { border-top: 4px solid #3a4d39; }
+.theme-guest .card-title, .theme-guest h1 { color: #3a4d39; }
+.theme-guest .avatar-circle, .theme-guest .btn-save { background: #3a4d39; }
+.theme-guest .input-group input:focus { border-color: #3a4d39; }
+
+.theme-staff { border-top: 4px solid #2c3e50; }
+.theme-staff .card-title, .theme-staff h1 { color: #2c3e50; }
+.theme-staff .avatar-circle, .theme-staff .btn-save { background: #2c3e50; }
+.theme-staff .input-group input:focus { border-color: #2c3e50; }
+
+.theme-security { border-top: 4px solid #c0392b; }
+.theme-security .card-title { color: #c0392b; }
+
+/* Custom Overrides for Management roles */
+.theme-management { border-top: 4px solid #2980b9; }
+.theme-management .card-title, .theme-management h1 { color: #2980b9; }
+.theme-management .avatar-circle, .theme-management .btn-save { background: #2980b9; }
+.theme-management .input-group input:focus { border-color: #2980b9; }
+
+/* Back Arrow Button Styling */
+.header-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    color: inherit;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-back:hover {
+    transform: translateX(-3px);
+    background: #f5f5f5;
+}
+
+/* --- PUBLIC HOME, ABOUT, CONTACT CSS --- */
+:root {
+    --primary-green: #233928; /* Warna hijau hutan gelap dari sidebar asal */
+    --accent-gold: #cca43b;   /* Warna emas lembut dari teks 'Langkawi Resort' */
+    --bg-light: #eaddca;      /* Warna beige cair dari latar belakang dashboard */
+    --white: #ffffff;
+    --text-dark: #2b2b2b;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- PUBLIC NAVBAR --- */
+
+/* ==========================================================================
+   [TRANSPARENT NAVBAR WITH INDEPENDENT LINK COLORS]
+   ========================================================================== */
+
+/* ==========================================================================
+   [NAVBAR OUTSIDE THE FRAME - CLEAN LUXURY]
+   ========================================================================== */
+
+/* Navbar duduk di luar gambar, atas background cerah */
+.public-navbar {
+    width: 100%;
+    background-color: transparent; /* Kekal lutsinar tapi di atas background cerah */
+    padding: 25px 0 10px 0;
+    z-index: 10;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: center; /* TUKAR DARI flex-end KEPADA center */
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 45px; /* Ditukar dari 35px ke 45px untuk ruang yang lebih premium */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- TUKAR WARNA TEKS KEPADA GELAP (Sebab background luar dah cerah) --- */
+.nav-link {
+    text-decoration: none;
+    color: #475569; /* Warna abu-abu gelap yang lembut & premium */
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-green); /* Tukar jadi hijau gelap resort bila hover */
+}
+
+/* Halaman Aktif (Contoh: Home / Contact) */
+.nav-link.active {
+    color: var(--primary-green); /* Hijau gelap resort untuk menu aktif */
+    font-weight: 600;
+}
+
+/* Garisan bawah halus untuk menu aktif */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-green);
+    border-radius: 2px;
+}
+
+/* --- BUTANG LOGIN KETIKA DI LUAR GAMBAR --- */
+.nav-btn-login {
+    background-color: var(--primary-green); /* Tukar jadi kotak hijau gelap */
+    color: var(--white) !important;
+    padding: 10px 24px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 2px solid var(--primary-green);
+    transition: all 0.3s ease;
+}
+
+.nav-btn-login:hover {
+    background-color: transparent;
+    color: var(--primary-green) !important; /* Jadi outline hijau bila hover */
+}
+
+/* ==========================================================================
+   [HERO CONTENT ADJUSTMENT]
+   ========================================================================== */
+
+.hero-section {
+    padding: 10px 20px 20px 20px; /* Kurangkan padding atas sebab navbar dah kat luar */
+    background-color: var(--bg-light);
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(125deg, rgba(31, 58, 46, 0.85) 40%, rgba(0, 0, 0, 0.3) 100%),
+        url('/images/bellavis.jpg') no-repeat center center/cover;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(15, 32, 25, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--white);
+    max-width: 850px;
+    padding: 0 40px;
+    z-index: 2;
+}
+
+
+.hero-brand-icon {
+    font-size: 50px;         /* Saiz yang besar dan gah di tengah skrin */
+    margin-bottom: 15px;     /* Jarak sebelum teks BELLA VISTA RESORT */
+    animation: floatIcon 4s ease-in-out infinite; /* Efek alunan lembut (opsional) */
+}
+
+.hero-brand-sub {
+    display: block;
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 15px;
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Garisan halus hiasan di kiri & kanan perkataan (Opsional, memberikan gaya resort mewah) */
+.hero-brand-sub::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1.5px;
+    background: rgba(255, 255, 255, 0.4);
+    margin: 10px auto 0 auto;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #C1E1C1;
+    line-height: 1.3;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.7),
+                 -1px -1px 0px rgba(0, 0, 0, 0.2);
+
+    transition: color 0.3s ease;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 40px;
+    color: #f1f5f9;
+    line-height: 1.6;
+    text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--white);
+    color: var(--primary-green);
+    padding: 10px 32px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 30px;
+
+    border: 2px solid var(--white);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.hero-cta-btn i {
+    transition: transform 0.3s ease;
+}
+
+.hero-cta-btn:hover {
+    background-color: transparent;
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.hero-cta-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* ==========================================================================
+   [ABOUT US PAGE] CLEAN & PREMIUM MINIMALIST
+   ========================================================================== */
+
+/* --- HERO SECTION --- */
+.about-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: var(--primary-green);
+    color: #ffffff;
+    border-radius: 16px;
+    margin-bottom: 40px;
+}
+
+.about-hero h1 {
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: normal;
+}
+
+.about-hero p {
+    color: var(--accent-gold);
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* --- MAIN CONTAINER --- */
+.about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* About Intro Card */
+.about-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(31, 58, 46, 0.05);
+}
+
+.about-card h2 {
+    font-family: 'Georgia', serif;
+    color: var(--primary-green);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.about-card p {
+    color: #4a5568;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* --- INFO GRID (Mission, Vision, Values) --- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.info-card {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(31, 58, 46, 0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-card i {
+    font-size: 2.2rem;
+    color: var(--accent-gold);
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    font-family: 'Georgia', serif;
+    color: var(--primary-green);
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #4a5568;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* --- WHY CHOOSE US SECTION --- */
+.feature-section {
+    margin-top: 20px;
+    margin-bottom: 60px;
+}
+
+.feature-section h2 {
+    font-family: 'Georgia', serif;
+    color: var(--primary-green);
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* Grid 4 Kolom Seimbang */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 30px 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    background-color: #f1f0ed;
+    border-color: var(--accent-gold);
+}
+
+.feature-card i {
+    font-size: 2rem;
+    color: var(--primary-green);
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.feature-card h4 {
+    font-size: 1.1rem;
+    color: var(--primary-green);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.feature-card p {
+    color: #718096;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Page Standard Structure (About & Contact) */
+.page-wrapper {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+/* Features / Cards Styling */
+.features-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.section-title h2 {
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    color: var(--primary-green);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* ==========================================================================
+   [CONTACT PAGE] FULL FIXED SCREEN (NO SCROLL)
+   ========================================================================== */
+
+/* Memaksa body halaman contact mengunci skrin */
+.fixed-screen-body {
+    height: 100vh;
+    overflow: hidden; /* Menghalang scrollbar dari muncul */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mengira ketinggian baki skrin selepas ditolak saiz navbar & footer */
+.contact-screen-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center; /* Letak kad betul-betul di tengah paksi menegak */
+    justify-content: center; /* Letak kad betul-betul di tengah paksi mendatar */
+    padding: 20px;
+    background-color: var(--bg-light);
+}
+
+.contact-center-container {
+    width: 100%;
+    max-width: 650px;
+}
+
+.contact-info-card.text-center {
+    background-color: var(--primary-green);
+    color: var(--white);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.contact-info-card h2 {
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    font-weight: normal;
+}
+
+.contact-subtitle {
+    color: #e2e8f0;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.contact-divider {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 25px 0;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.info-item-center {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.3s ease;
+}
+
+.info-item-center:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-wrapper {
+    font-size: 1.3rem;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.1);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.info-text h4 {
+    margin: 0 0 2px 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.info-text span {
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+/* Footer */
+.public-footer {
+    background-color: #1e291a;
+    color: #7d8c7b;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.85rem;
+    margin-top: auto;
+}

@@ -1,0 +1,836 @@
+/* ==========================================================================
+   BELLA VISTA RESORT MANAGEMENT SYSTEM - MASTER ADMIN DASHBOARD STYLE SHEET
+   ========================================================================== */
+
+:root {
+    --bg-main: #e6dfd5;          /* Deep rich warm cream background */
+    --sidebar-green: #2b3a2a;    /* Charcoal forest green sidebar */
+    --card-ivory: #f2eae1;       /* Light contrast ivory for cards */
+    --text-main-dark: #263325;   /* Deep corporate green for headers */
+    --text-sub-muted: #7d776f;   /* Soft slate gray for subtitles */
+    --accent-gold: #c5a880;      /* Luxury gold for logo subtitle and accents */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main-dark);
+    display: flex;
+    min-height: 100vh;
+    overflow: hidden; /* Dihalang skrol global supaya fungsi skrol individu kandungan berfungsi */
+}
+
+/* ==========================================================================
+   [GLOBAL COMPONENT] GLOBAL SIDEBAR NAVIGATION
+   * Digunakan di SEMUA halaman Admin (Dashboard, Facilities, Bookings, Status, Reports)
+   ========================================================================== */
+.sidebar {
+    width: 280px;
+    background-color: #2d3b26;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 25px;
+    box-sizing: border-box;
+    height: 100vh;      /* Sentiasa penuh ketinggian skrin */
+    position: sticky;   /* Mengekalkan kedudukan sidebar supaya melekat/pegun */
+    top: 0;
+    left: 0;
+    flex-shrink: 0;    /* Mengelakkan sidebar mengecil secara tidak sengaja */
+}
+
+.brand-section {
+    text-align: center;
+    margin-bottom: 30px; /* Ditambah ruang lebih selesa */
+}
+
+.brand-logo-icon {
+    font-size: 32px;
+    color: #c5b89a;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+.brand-title {
+    font-family: 'Georgia', serif;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.brand-subtitle {
+    color: #c5b89a;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-left: 15px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #a3af9c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-item i {
+    font-size: 1.1rem;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+    background: none;
+}
+
+.nav-item.active {
+    background-color: #f2eae1;
+    color: #2d3b26;
+    font-weight: 600;
+    padding: 10px 15px;
+    margin-left: -15px;
+    border-radius: 10px;
+}
+
+.logout-section {
+    border-top: 1px solid #415339;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.btn-logout {
+    width: 100%;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0;
+    padding-left: 15px;
+    color: #bfaea3;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+
+.btn-logout:hover {
+    color: #ff9b9b;
+    background: none;
+}
+
+
+/* ==========================================================================
+   [GLOBAL COMPONENT] MAIN CONTENT CONTAINER WRAPPER
+   * Mengawal struktur skrol kandungan utama di sebelah kanan sidebar
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    margin-left: 0;
+    padding: 45px 40px;
+    height: 100vh;     /* Menghadkan ketinggian mengikut paparan skrin peranti */
+    overflow-y: auto;  /* Membenarkan skrol di bahagian sini sahaja jika kandungan panjang */
+}
+
+.top-profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.welcome-msg h1 {
+    font-family: 'Georgia', serif;
+    font-size: 2.3rem;
+    font-weight: normal;
+    color: var(--text-main-dark);
+}
+
+.welcome-msg p {
+    color: var(--text-sub-muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+.profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--card-ivory);
+    padding: 6px 16px 6px 6px;
+    border-radius: 25px;
+}
+
+.profile-avatar {
+    width: 34px;
+    height: 34px;
+    background-color: #bfa583;
+    color: var(--card-ivory);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.profile-pill span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main-dark);
+}
+
+
+/* ==========================================================================
+   [PAGE 1] CORE ADMIN DASHBOARD
+   * Kelas spesifik untuk komponen kad matrik ringkasan di paparan Dashboard
+   ========================================================================== */
+.metrics-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.metric-status-card {
+    background-color: var(--card-ivory);
+    border-radius: 16px;
+    padding: 22px 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.metric-icon-box {
+    font-size: 2.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.metric-details-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-details-text h3 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-sub-muted);
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+
+.metric-value-display {
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    font-weight: normal;
+    line-height: 1;
+}
+
+.admin-workspace-columns {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* ==========================================================================
+   [GLOBAL COMPONENT] DATA TABLES & CONTAINERS
+   * Digunakan untuk paparan senarai jadual merentas pelbagai fail sub-admin
+   ========================================================================== */
+.workspace-table-container {
+    background-color: var(--card-ivory);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.table-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 25px;
+}
+
+.table-header-row h2 {
+    font-family: 'Georgia', serif;
+    font-size: 1.35rem;
+    font-weight: normal;
+    color: var(--text-main-dark);
+}
+
+.view-all-link {
+    font-size: 0.85rem;
+    color: var(--text-sub-muted);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.view-all-link:hover {
+    color: var(--text-main-dark);
+}
+
+.admin-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-data-table th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-sub-muted);
+    letter-spacing: 0.8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.admin-data-table td {
+    padding: 15px 0;
+    font-size: 0.9rem;
+    color: #3a3f3a;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    vertical-align: middle;
+}
+
+.admin-data-table tr:last-child td {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+
+/* ==========================================================================
+   [PAGE 2] MANAGE FACILITIES (Pendaftaran & Senarai Fasiliti)
+   ========================================================================== */
+.facility-registration-card {
+    background-color: var(--card-ivory);
+    border-radius: 20px;
+    padding: 25px 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.facility-inline-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    width: 100%;
+}
+
+.form-input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.form-input-group label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-sub-muted);
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.form-input-group input {
+    width: 100%;
+    background-color: #ede6dc;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    color: var(--text-main-dark);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-input-group input::placeholder {
+    color: #a39e96;
+}
+
+.form-input-group input:focus {
+    border-color: var(--accent-gold);
+}
+
+.btn-add-facility {
+    background-color: #2d3b26;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add-facility:hover {
+    background-color: #1e2919;
+}
+
+.section-title-label {
+    font-family: 'Georgia', serif;
+    font-size: 1.4rem;
+    font-weight: normal;
+    color: var(--text-main-dark);
+    margin-bottom: 25px;
+}
+
+.full-width-table-card {
+    width: 100%;
+}
+
+.facilities-list-table th {
+    padding-bottom: 18px !important;
+}
+
+.facilities-list-table td {
+    padding: 22px 0 !important;
+}
+
+.facility-id-cell {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-sub-muted) !important;
+}
+
+.facility-name-cell {
+    font-weight: 500;
+    color: var(--text-main-dark) !important;
+}
+
+.action-buttons-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-action-pill {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-action-pill:hover {
+    transform: scale(1.05);
+}
+
+.edit-pill {
+    background-color: #d6f6f2;
+    color: #3caea3;
+}
+
+.delete-pill {
+    background-color: #fce2e6;
+    color: #f64b63;
+}
+
+
+/* ==========================================================================
+   [PAGE 3] MANAGE BOOKINGS & REQUEST RESERVATIONS
+   ========================================================================== */
+.live-usage-status-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.usage-pill-card {
+    background-color: var(--card-ivory);
+    border-radius: 16px;
+    padding: 16px 24px;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+}
+
+.usage-meta-text label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #a39e96;
+    letter-spacing: 0.6px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.usage-meta-text p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main-dark);
+    margin: 0;
+}
+
+.usage-badge-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 10px;
+}
+
+.state-normal { background-color: #d8f3dc; color: #2d6a4f; }
+.state-danger { background-color: #ffe5ec; color: #fb6f92; }
+.state-info { background-color: #e0f2fe; color: #0369a1; }
+
+.bookings-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #383b32;
+    margin: 0 0 20px 0;
+}
+
+.gap-bottom-block {
+    margin-bottom: 40px !important;
+}
+
+.vertical-align-middle-table td {
+    padding: 18px 0 !important;
+    vertical-align: middle;
+}
+
+.booking-id-tag {
+    font-weight: 500;
+    color: #a39e96 !important;
+}
+
+.approve-action-btn {
+    background-color: #1b4d3e;
+    color: #ffffff;
+}
+
+.approve-action-btn:hover {
+    background-color: #113327;
+}
+
+.reject-action-btn {
+    background-color: #7a1f2d;
+    color: #ffffff;
+}
+
+.reject-action-btn:hover {
+    background-color: #54141e;
+}
+
+.btn-review-action {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.15s ease;
+}
+
+.select-lifecycle-dropdown {
+    background-color: #ede6dc;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-main-dark);
+    cursor: pointer;
+    outline: none;
+    width: 130px;
+}
+
+.select-lifecycle-dropdown:focus {
+    border-color: #b19ffb;
+}
+
+
+/* ==========================================================================
+   [PAGE 4] FACILITY STATUS UPDATER
+   ========================================================================== */
+.status-workspace-card {
+    background-color: var(--card-ivory);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+}
+
+.status-card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a1c18;
+    margin: 0 0 25px 0;
+}
+
+.operational-status-table td {
+    padding: 24px 0 !important;
+    vertical-align: middle !important;
+}
+
+.status-select-dropdown {
+    width: 230px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%232b2b2b' class='bi bi-chevron-down' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.state-available, .color-state-available-for-guest-use {
+    background-color: #dbf2e9;
+    color: #1e5a44;
+}
+
+.state-maintenance, .color-state-under-maintenance {
+    background-color: #ffe8cc;
+    color: #b25e00;
+}
+
+.state-closed, .color-state-temporarily-closed {
+    background-color: #fce2e6;
+    color: #b71c1c;
+}
+
+.btn-save-status {
+    background-color: #2d3b26;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.btn-save-status:hover {
+    background-color: #1e2919;
+}
+
+.activity-log-wrapper {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.activity-section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a1c18;
+    margin-bottom: 20px;
+}
+
+.activity-timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.activity-log-item {
+    background-color: var(--card-ivory);
+    border-radius: 12px;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.01);
+}
+
+.log-border-maintenance { border-left: 5px solid #df9a44; }
+.log-border-closed { border-left: 5px solid #f64b63; }
+
+.activity-text {
+    font-size: 0.92rem;
+    color: #4a4741;
+    margin: 0;
+}
+
+.activity-text strong { color: #1a1c18; }
+.highlight-text-orange { color: #b25e00; font-weight: 600; }
+.highlight-text-red { color: #b71c1c; font-weight: 600; }
+.activity-timestamp {
+    font-size: 0.82rem;
+    color: #a39e96;
+    font-weight: 500;
+}
+
+
+/* ==========================================================================
+   [PAGE 5] MAINTENANCE REPORTS (Aduan Kerosakan)
+   ========================================================================== */
+/* ==========================================================================
+   PAGE: MAINTENANCE REPORTS - STYLING
+   ========================================================================== */
+
+/* Container Utama */
+.workspace-table-container {
+    background-color: #f2eae1; /* Ivory background */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.table-header-row {
+    margin-bottom: 25px;
+}
+
+.table-header-row h2 {
+    font-family: 'Georgia', serif;
+    font-size: 1.35rem;
+    color: #263325; /* Corporate Green */
+}
+
+/* Table Styling */
+.admin-data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-data-table th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #7d776f; /* Muted slate */
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.admin-data-table td {
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    vertical-align: middle;
+    color: #263325;
+}
+
+/* Specific elements */
+.report-id-tag {
+    font-weight: 600;
+    color: #c5a880; /* Gold accent */
+    background: #e6dfd5;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.issue-description-cell {
+    font-size: 0.92rem;
+    max-width: 300px;
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.status-pending { background-color: #fff3cd; color: #856404; }
+.status-resolved { background-color: #d4edda; color: #155724; }
+.status-rejected { background-color: #f8d7da; color: #721c24; }
+
+/* Dropdown & Button */
+.select-lifecycle-dropdown {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #dcd8d0;
+    background-color: #ede6dc;
+    cursor: pointer;
+}
+
+.btn-save-status {
+    background-color: #2d3b26; /* Forest green */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-save-status:hover {
+    background-color: #1e2919;
+}
+
+
+/* ==========================================================================
+   GLOBAL UTILITY DROPDOWN STATE CHROMAS (Dinamik Badge Tambahan)
+   ========================================================================== */
+.status-badge {
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: capitalize;
+}
+
+.status-badge::before {
+    content: "●";
+    font-size: 0.75rem;
+}
+
+.status-approved, .status-resolved { color: #2b5c37; }
+.status-approved::before, .status-resolved::before { color: #3b7a4b; }
+
+.status-pending { color: #a37222; }
+.status-pending::before { color: #cda250; }
+
+.status-rejected { color: #9c3333; }
+.status-rejected::before { color: #c44747; }
+
+.status-checked-in { background-color: #e0f7fa; color: #00acc1; }
+.status-confirmed { background-color: #e8f5e9; color: #43a047; }
